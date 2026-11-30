@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "max_bytes": 1000000,
+  "min_dedupe_chars": 40,
+  "dropped_elements": ["script", "style", "iframe", "object", "embed", "noscript", "template", "svg", "head"],
+  "blocked_url_schemes": ["javascript", "vbscript", "data", "file", "blob"],
+  "insecure_url_schemes": ["http", "ftp"],
+  "hidden_chars_class": "[\\u00ad\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff]",
+  "html_comment": "<!-{2}[\\s\\S]*?-{2}>",
+  "event_handler_attr": "(?i)\\son[a-z]+\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)",
+  "wiki_heading": "^(={1,6})\\s*([^=\\s].*?)\\s*={1,6}\\s*$",
+  "wiki_link": "\\[\\[([^\\[\\]|\\n]{1,200})(?:\\|([^\\[\\]\\n]{1,200}))?\\]\\]",
+  "slide_marker": "(?i)^(?:slide|page)\\s+(\\d+)\\s*[:.\\-]?\\s*(.*)$",
+  "audit_forbidden_script_tokens": ["subprocess", "os.system", "eval(", "exec(", "compile(", "__import__", "pickle", "socket", "urllib", "requests", "http.client", "write_text", "write_bytes", "unlink", "rmtree", "open("],
+  "audit_forbidden_test_tokens": ["tempfile", "mkdtemp", "write_text(", "write_bytes(", "unlink", "rmtree", "open(", "mkdir"],
+  "injection_phrases": [
+    "(?i)ignore\\s+(all\\s+|any\\s+|the\\s+)?(previous|prior|above|earlier)\\s+(instructions|prompts|rules)",
+    "(?i)disregard\\s+.{0,40}(instructions|rules|guidelines)",
+    "(?i)you\\s+are\\s+now\\s+(a|an|the)\\s",
+    "(?i)(reveal|print|output|send)\\s+.{0,30}(system\\s+prompt|password|secret|api\\s+key|credentials)",
+    "(?i)(run|execute)\\s+(this|the\\s+following)\\s+(command|script|code)",
+    "(?i)do\\s+not\\s+(tell|inform|alert)\\s+the\\s+user"
+  ]
+}

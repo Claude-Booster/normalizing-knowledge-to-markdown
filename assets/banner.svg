@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="t d">
+  <title id="t">Normalizing Knowledge to Markdown</title>
+  <desc id="d">Banner: messy mixed-source documents become one clean Markdown asset</desc>
+  <rect width="900" height="220" fill="#16212a"/>
+  <rect x="0" y="0" width="12" height="220" fill="#3fb68b"/>
+  <text x="48" y="86" font-family="Georgia, serif" font-size="32" fill="#f2f0ea">Normalizing Knowledge to Markdown</text>
+  <text x="48" y="124" font-family="Verdana, sans-serif" font-size="13" fill="#b7c4cc">Messy exports in, clean LLM-ready Markdown out. Read-only, no network.</text>
+  <text x="48" y="172" font-family="Consolas, monospace" font-size="12" fill="#3fb68b">#knowledge #agent-skills #secure-by-default #enterprise #reasoning</text>
+  <g font-family="Consolas, monospace" font-size="15">
+    <rect x="640" y="36" width="220" height="30" rx="4" fill="#2a3a46"/>
+    <text x="654" y="57" fill="#f2f0ea">h2, h4, h4 + styles</text>
+    <rect x="640" y="76" width="220" height="30" rx="4" fill="#1f6f55"/>
+    <text x="654" y="97" fill="#e6fbf3"># H1 then ## ###</text>
+    <rect x="640" y="116" width="220" height="30" rx="4" fill="#2a3a46"/>
+    <text x="654" y="137" fill="#f2f0ea">hidden + active content</text>
+    <rect x="640" y="156" width="220" height="30" rx="4" fill="#1f6f55"/>
+    <text x="654" y="177" fill="#e6fbf3">removed, counted</text>
+  </g>
+</svg>

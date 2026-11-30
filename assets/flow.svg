@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="t d">
+  <title id="t">Normalization workflow</title>
+  <desc id="d">Eight steps from scope guard to report and human gate, with fail-closed exit and self-check loop</desc>
+  <rect width="900" height="260" fill="#16212a"/>
+  <g font-family="Verdana, sans-serif" font-size="12" fill="#f2f0ea" text-anchor="middle">
+    <rect x="12" y="60" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="62" y="86">1 Scope</text><text x="62" y="104">and guard</text>
+    <rect x="122" y="60" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="172" y="86">2 Hostile</text><text x="172" y="104">scan (Grep)</text>
+    <rect x="232" y="60" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="282" y="86">3 Detect</text><text x="282" y="104">source type</text>
+    <rect x="342" y="60" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="392" y="86">4 Convert</text><text x="392" y="104">and clean</text>
+    <rect x="452" y="60" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="502" y="86">5 Front</text><text x="502" y="104">matter</text>
+    <rect x="562" y="60" width="100" height="60" rx="6" fill="#2a3a46"/>
+    <text x="612" y="86">6 Links</text><text x="612" y="104">(Glob)</text>
+    <rect x="672" y="60" width="100" height="60" rx="6" fill="#1f6f55"/>
+    <text x="722" y="86">7 Self-check</text><text x="722" y="104">8 points</text>
+    <rect x="782" y="60" width="106" height="60" rx="6" fill="#8a5a12"/>
+    <text x="835" y="86">8 Report +</text><text x="835" y="104">human gate</text>
+    <rect x="12" y="170" width="250" height="50" rx="6" fill="#7a1f2b"/>
+    <text x="137" y="192">Binary, oversize, out of scope</text><text x="137" y="208">NOT NORMALIZED</text>
+    <rect x="672" y="170" width="100" height="50" rx="6" fill="#7a1f2b"/>
+    <text x="722" y="192">Item fails</text><text x="722" y="208">fix, repeat</text>
+  </g>
+  <g stroke="#b7c4cc" stroke-width="2" fill="none">
+    <line x1="112" y1="90" x2="122" y2="90"/><line x1="222" y1="90" x2="232" y2="90"/>
+    <line x1="332" y1="90" x2="342" y2="90"/><line x1="442" y1="90" x2="452" y2="90"/>
+    <line x1="552" y1="90" x2="562" y2="90"/><line x1="662" y1="90" x2="672" y2="90"/>
+    <line x1="772" y1="90" x2="782" y2="90"/>
+    <line x1="62" y1="120" x2="62" y2="170"/><line x1="722" y1="120" x2="722" y2="170"/>
+  </g>
+</svg>
