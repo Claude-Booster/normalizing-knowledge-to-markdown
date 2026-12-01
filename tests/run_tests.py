@@ -9,6 +9,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Repository hardening files are repository tooling, not part of the skill (see the submission set).
+REPO_INFRA = (".git", ".githooks", ".github", ".gitignore", "CLAUDE.md")
 sys.path.insert(0, str(ROOT / "scripts"))
 import normalize as nz  # noqa: E402
 
@@ -342,7 +344,8 @@ class EdgeAndGuardTests(unittest.TestCase):
 
 
 class RepoHygieneTests(unittest.TestCase):
-    FILES = [p for p in ROOT.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+    FILES = [p for p in ROOT.rglob("*")
+             if p.is_file() and "__pycache__" not in p.parts and p.relative_to(ROOT).parts[0] not in REPO_INFRA]
     FORBIDDEN = [
         "cu" + "rl | " + "sh", "cu" + "rl | " + "bash", "<" + "!" + "--",
         "mcp" + ".json", "data" + ":image", "data" + ":text", "data" + ":application",
@@ -355,7 +358,7 @@ class RepoHygieneTests(unittest.TestCase):
         return p.read_text(encoding="utf-8")
 
     def test_no_pycache_or_baseline(self):
-        self.assertFalse(list(ROOT.rglob("__pycache__")))
+        self.assertFalse([p for p in ROOT.rglob("__pycache__") if p.relative_to(ROOT).parts[0] not in REPO_INFRA])
         self.assertFalse(list(ROOT.glob(".skillspector*")))
 
     def test_no_forbidden_strings_or_hidden_chars(self):
@@ -417,7 +420,7 @@ class SkillValidatorTests(unittest.TestCase):
         name = "normalizing-knowledge-to-markdown"
         self.assertLessEqual(len(name), 64)
         self.assertNotRegex(name, "claude|anthropic")
-        desc = re.search(r"description: >-\n((?:  .*\n)+)", fm + "\n").group(1)
+        desc = re.search(r"(?m)^description: (.+)$", fm).group(1)
         desc = " ".join(desc.split())
         self.assertLessEqual(len(desc), 1024)
         self.assertNotRegex(desc, "[<>]")
@@ -426,7 +429,7 @@ class SkillValidatorTests(unittest.TestCase):
     def test_frontmatter_fields_match_spec(self):
         fm = self.front()
         self.assertIn("license: MIT", fm)
-        self.assertIn("allowed-tools: [Read, Grep, Glob]", fm)
+        self.assertRegex(fm, r"(?m)^allowed-tools: Read, Grep, Glob$")
         self.assertIn("owner: ACME", fm)
         self.assertNotIn("TODO", fm)
         self.assertIn("category: Knowledge Management", fm)

@@ -1,18 +1,16 @@
 ---
 name: normalizing-knowledge-to-markdown
-description: >-
-  Converts and cleans mixed-source documents (exports, HTML, slides, wikis) into consistent, LLM-friendly Markdown with front matter, headings, and link hygiene, producing a structured knowledge asset. Use when the user wants to standardize docs into Markdown or build a clean knowledge base.
+description: Converts and cleans mixed-source documents (exports, HTML, slides, wikis) into consistent, LLM-friendly Markdown with front matter, headings, and link hygiene, producing a structured knowledge asset. Use when the user wants to standardize docs into Markdown or build a clean knowledge base.
 license: MIT
-allowed-tools: [Read, Grep, Glob]
+allowed-tools: Read, Grep, Glob
 metadata:
   version: 0.1.0
   category: Knowledge Management
   maturity: beta
   owner: ACME
   deployment: Local-first
-  tags: [knowledge, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity]
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+  tags: "knowledge, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Normalizing Knowledge to Markdown
