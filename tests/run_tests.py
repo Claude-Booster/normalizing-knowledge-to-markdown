@@ -459,7 +459,10 @@ class SkillValidatorTests(unittest.TestCase):
 
     def test_license_and_gitattributes(self):
         self.assertIn("MIT License", (ROOT / "LICENSE").read_text(encoding="utf-8"))
-        self.assertEqual((ROOT / ".gitattributes").read_text(encoding="utf-8").strip(), "* text=auto eol=lf")
+        lines = [x for x in (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines() if x.strip()]
+        self.assertEqual(lines[0], "* text=auto eol=lf")
+        for x in lines[1:]:
+            self.assertRegex(x, r"^(\.githooks/|\.github/|\.gitignore|CLAUDE\.md) export-ignore$")
 
 
 class EvalSchemaTests(unittest.TestCase):
