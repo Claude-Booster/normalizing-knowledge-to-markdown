@@ -24,4 +24,4 @@ Defects found and fixed during the build: nested parentheses in a link broke lin
 
 Behaviours that depend on model reasoning (confidence labels, merging a heading that repeats the title, link verification with Glob, human gate) are covered by the worked-example checklist and `eval.json` expected behaviours, not by automated execution.
 
-SkillSpector 2.13.8, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification.
+SkillSpector 2.13.9, static and LLM stages (claude_cli provider), run alone on the release tree of this repository: analysis complete, 0 findings, risk 0 (SAFE), no baseline. This is a self-run scan, not an NVIDIA review or certification.
